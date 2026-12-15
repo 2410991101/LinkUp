@@ -1,4 +1,4 @@
-
+import { apiFetch } from "../utils/api";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
@@ -42,8 +42,8 @@ function FollowUps() {
       };
 
       const [followResponse, contactResponse] = await Promise.all([
-        fetch(API_URL, { headers }),
-        fetch(CONTACT_API, { headers })
+        apiFetch(API_URL, { headers }),
+        apiFetch(CONTACT_API, { headers })
       ]);
 
       if (
@@ -147,7 +147,7 @@ function FollowUps() {
     }
 
     try {
-      const response = await fetch(
+      const response = await apiFetch(
         editingId
           ? `${API_URL}/${editingId}`
           : API_URL,
@@ -179,7 +179,7 @@ function FollowUps() {
       item.status === "Completed" ? "Pending" : "Completed";
 
     try {
-      const response = await fetch(`${API_URL}/${item._id}`, {
+      const response = await apiFetch(`${API_URL}/${item._id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -208,7 +208,7 @@ function FollowUps() {
     }
 
     try {
-      const response = await fetch(`${API_URL}/${id}`, {
+      const response = await apiFetch(`${API_URL}/${id}`, {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`
