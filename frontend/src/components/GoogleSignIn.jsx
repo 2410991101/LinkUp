@@ -1,3 +1,4 @@
+import { apiFetch } from "../utils/api";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { GoogleOAuthProvider, GoogleLogin } from "@react-oauth/google";
@@ -49,7 +50,7 @@ function GoogleSignIn({
     onLoading?.(true);
 
     try {
-      const response = await fetch("/api/auth/google", {
+      const response = await apiFetch("/api/auth/google", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ credential: credentialResponse.credential })
