@@ -1,4 +1,4 @@
-
+import { apiFetch } from "../utils/api";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
@@ -32,7 +32,7 @@ function Contacts() {
 
   async function fetchContacts() {
     try {
-      const response = await fetch(API_URL, {
+      const response = await apiFetch(API_URL, {
         headers: {
           Authorization: `Bearer ${token}`
         }
@@ -107,7 +107,7 @@ function Contacts() {
 
   async function loadInteractions(contactId) {
     try {
-      const response = await fetch(`${API_URL}/${contactId}/interactions`, { headers: { Authorization: `Bearer ${token}` } });
+      const response = await apiFetch(`${API_URL}/${contactId}/interactions`, { headers: { Authorization: `Bearer ${token}` } });
       const data = await response.json();
       if (response.ok) setInteractions(data.interactions || []);
     } catch (error) { console.error("Interaction history error:", error); }
@@ -117,7 +117,7 @@ function Contacts() {
     event.preventDefault();
     if (!selectedContact || !interactionNote.trim()) return;
     try {
-      const response = await fetch(`${API_URL}/${selectedContact._id}/interactions`, {
+      const response = await apiFetch(`${API_URL}/${selectedContact._id}/interactions`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify({ note: interactionNote.trim(), type: interactionType })
