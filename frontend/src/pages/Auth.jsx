@@ -1,4 +1,4 @@
-
+import { apiFetch } from "../utils/api";
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import GoogleSignIn from "../components/GoogleSignIn";
@@ -69,7 +69,7 @@ function Auth() {
         ? { name: name.trim(), email: email.trim(), password }
         : { email: email.trim(), password };
 
-      const response = await fetch(endpoint, {
+      const response = await apiFetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
