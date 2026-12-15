@@ -1,4 +1,4 @@
-
+import { apiFetch } from "../utils/api";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
@@ -29,8 +29,8 @@ function Analytics() {
       };
 
       const [contactResponse, followResponse] = await Promise.all([
-        fetch("/api/contacts", { headers }),
-        fetch("/api/followups", { headers })
+        apiFetch("/api/contacts", { headers }),
+        apiFetch("/api/followups", { headers })
       ]);
 
       if (
