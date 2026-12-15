@@ -1,3 +1,4 @@
+import { apiFetch } from "../utils/api";
 import { getUserInitial } from "../utils/user";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
@@ -71,7 +72,7 @@ function Dashboard() {
     }
 
     try {
-      const response = await fetch(API_URL, {
+      const response = await apiFetch(API_URL, {
         headers: authHeaders()
       });
 
@@ -97,7 +98,7 @@ function Dashboard() {
     if (!token) return;
 
     try {
-      const response = await fetch(FOLLOWUP_API, {
+      const response = await apiFetch(FOLLOWUP_API, {
         headers: authHeaders()
       });
 
@@ -208,7 +209,7 @@ function Dashboard() {
       : API_URL;
 
     try {
-      const response = await fetch(url, {
+      const response = await apiFetch(url, {
         method: isEditing ? "PUT" : "POST",
         headers: authHeaders(),
         body: JSON.stringify(payload)
@@ -254,7 +255,7 @@ function Dashboard() {
     }
 
     try {
-      const response = await fetch(`${API_URL}/${id}`, {
+      const response = await apiFetch(`${API_URL}/${id}`, {
         method: "DELETE",
         headers: authHeaders()
       });
