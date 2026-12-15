@@ -1,3 +1,4 @@
+import { apiFetch } from "../utils/api";
 import "./Sidebar.css";
 import { NavLink, useLocation } from "react-router-dom";
 import { useCallback, useEffect, useState } from "react";
@@ -37,7 +38,7 @@ function Sidebar() {
         return;
       }
 
-      const response = await fetch("/api/followups", {
+      const response = await apiFetch("/api/followups", {
         headers: {
           Authorization: `Bearer ${token}`
         }
