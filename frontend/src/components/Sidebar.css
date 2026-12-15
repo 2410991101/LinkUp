@@ -1,0 +1,28 @@
+.sidebar-nav .nav-item {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  border: none;
+  outline: none;
+  border-radius: 12px;
+}
+
+.sidebar-nav .nav-item:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.sidebar-nav .nav-item:focus-visible {
+  outline: 2px solid #8866e9;
+  outline-offset: 2px;
+}
+
+/* Dark mode toggle is a <button>, so reset browser button styles */
+.sidebar-nav .theme-toggle {
+  width: 100%;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
